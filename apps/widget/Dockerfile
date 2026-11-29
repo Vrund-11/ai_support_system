@@ -31,7 +31,7 @@ COPY apps/widget/ ./apps/widget/
 RUN pnpm --filter @supportpilot/widget... build
 
 # ── Stage 2: Production Nginx Runner ──
-FROM nginx:1.27-alpine AS runner
+FROM nginx:1.31-alpine AS runner
 
 COPY apps/widget/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/apps/widget/dist /usr/share/nginx/html
